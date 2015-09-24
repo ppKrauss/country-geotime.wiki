@@ -11,7 +11,7 @@ WHERE m.gid>scan.gid
 GROUP BY 1
 ORDER BY 1
 ```
-Produced a wrong (incomplete lists) map: see [xx](xx)
+Produced a wrong (incomplete lists) map: see [data/neighbor_list-try1.csv](https://github.com/ppKrauss/country-geotime/blob/master/data/neighbor_list-try1.csv)
 
 ## Second try
 
@@ -29,4 +29,7 @@ A "not so reliable" technic to extract neighbors information is the  `ST_dwithin
   ) source
   GROUP BY ref_country
   ```
-This query is not fast, need somo hours to run. 
+This query is not fast, need somo hours to run. See *raw result* [data/neighbor_list-try2.csv](https://github.com/ppKrauss/country-geotime/blob/master/data/neighbor_list-try2.csv).
+
+## format and join
+...
