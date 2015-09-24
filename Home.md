@@ -1,3 +1,5 @@
 Welcome to the country-geotime wiki!
 
-* [[Country neighbors preparation]]
+***PREPARATION REPORTS***:
+
+* [[Country neighbors, preparation report|Country neighbors]]
