@@ -31,7 +31,15 @@ A "not so reliable" technic to extract neighbors information is the  `ST_dwithin
   ```
 This query is not fast, need somo hours to run. See *raw result* [data/neighbor_list-try2.csv](https://github.com/ppKrauss/country-geotime/blob/master/data/neighbor_list-try2.csv).
 
-## ...
+## ... preparing the third try
+There are problems with France (mixed with "French Departments and Territories in the Indian Ocean"?) and others, so, three possibilities: 1) the polygon is with a position or delimitation bug; 2) more than one polygon was classified with the same `iso_a2`;  3) the polygon is not a simple and convex polygon, is a multipolygon.  We can ignore the first  hypothesis, and the other two  can be checked by the following single query:
+```sql
+SELECT  iso_a2 AS ref_country, 
+        array_agg(ST_GeometryType(geom)) as type, 
+        count(geom) as n_polygons 
+FROM mundi
+GROUP BY 1
+```
 
 ## format and join
 ...
